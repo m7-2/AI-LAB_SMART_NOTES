@@ -9,4 +9,5 @@
 {{ note.body|linebreaks }}
 
 <a href="{% url 'note_edit' note.pk %}">Edit</a>
+<a href="{% url 'note_delete' note.pk %}">Delete</a>
 {% endblock %}
