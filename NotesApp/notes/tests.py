@@ -4,7 +4,25 @@ from django.urls import reverse
 from .models import Note
 
 
+
+
+
 class NoteTests(TestCase):
+    
+    
+    def test_search_finds_words_in_the_title_and_body(self):
+        Note.objects.create(
+            title="Shopping",
+            body="Milk and bread"
+        )
+
+        response = self.client.get(
+            reverse("note_list"),
+            {"q": "milk"}
+        )
+
+        self.assertContains(response, "Shopping")
+        self.assertNotContains(response, "Python lists")
     def setUp(self):
         self.note = Note.objects.create(title="Python lists", body="A list keeps items in order.")
 
